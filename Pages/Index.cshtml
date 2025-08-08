@@ -1,0 +1,56 @@
+
+@page
+@model DeliveryApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container">
+    <div class="main-content">
+        <!-- Seção de Comidas Recomendadas -->
+        <section class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="section-title">Comidas Recomendadas</h2>
+                <a href="#" class="see-more">Ver mais</a>
+            </div>
+            <div class="scrolling-wrapper">
+                @if (Model.RecommendedFoods != null)
+                {
+                    @foreach (var food in Model.RecommendedFoods)
+                    {
+                        <a href="/food/@food.Id" class="food-card text-decoration-none text-dark">
+                            <img src="@food.Image" alt="@food.Name" class="food-card-img">
+                            <div class="food-card-body">
+                                <div class="food-card-rating">★ @food.Rating</div>
+                                <h5 class="food-card-title">@food.Name</h5>
+                                <p class="food-card-price">R$ @food.Price.ToString("F2")</p>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+        </section>
+
+        <!-- Seção de Restaurantes Recomendados -->
+        <section>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="section-title">Restaurantes Recomendados</h2>
+                <a href="#" class="see-more">Ver todos</a>
+            </div>
+            <div class="scrolling-wrapper">
+                 @if (Model.Restaurants != null)
+                {
+                    @foreach (var restaurant in Model.Restaurants)
+                    {
+                        <a href="/restaurant/@restaurant.Id" class="restaurant-card text-decoration-none text-dark">
+                            <div class="restaurant-logo-container">
+                                <img src="@restaurant.Image" alt="@restaurant.Name" class="restaurant-logo">
+                            </div>
+                            <p class="restaurant-name">@restaurant.Name</p>
+                        </a>
+                    }
+                }
+            </div>
+        </section>
+    </div>
+</div>

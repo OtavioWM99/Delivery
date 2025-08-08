@@ -1,0 +1,32 @@
+
+@page "/user/{id}"
+@model DeliveryApp.Pages.UserModel
+@{
+    ViewData["Title"] = Model.User?.Name ?? "Usuário";
+}
+
+<div class="container mt-4">
+    @if (Model.User != null)
+    {
+        <div class="card">
+            <div class="card-header">
+                <h2>Detalhes do Usuário</h2>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">@Model.User.Name</h3>
+                <p class="card-text"><strong>Email:</strong> @Model.User.Email</p>
+                <p class="card-text"><strong>Saldo em conta:</strong> <span class="badge bg-success">R$ @Model.User.Saldo</span></p>
+            </div>
+            <div class="card-footer text-muted">
+                ID do Usuário: @Model.User.Id
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+            Usuário não encontrado.
+        </div>
+    }
+    <a href="/users" class="btn btn-primary mt-3">Voltar para a lista de usuários</a>
+</div>

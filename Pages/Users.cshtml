@@ -1,0 +1,33 @@
+
+@page
+@model DeliveryApp.Pages.UsersModel
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<div class="container mt-4">
+    <h1>Usuários Cadastrados</h1>
+    <p>Esta é uma lista de todos os usuários do sistema.</p>
+
+    <div class="list-group">
+        @if (Model.Users != null && Model.Users.Any())
+        {
+            @foreach (var user in Model.Users)
+            {
+                <a href="/user/@user.Id" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">@user.Name</h5>
+                        <small>Saldo: R$ @user.Saldo</small>
+                    </div>
+                    <p class="mb-1">@user.Email</p>
+                </a>
+            }
+        }
+        else
+        {
+            <div class="list-group-item">
+                <p class="mb-1">Nenhum usuário encontrado.</p>
+            </div>
+        }
+    </div>
+</div>

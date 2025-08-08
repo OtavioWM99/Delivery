@@ -1,0 +1,47 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+
+# Packages
+*.nupkg
+*.snupkg
+*.dll
+*.pdb
+
+# Rider
+.idea/
+
+# Resharper
+*.DotSettings
+
+# Local files
+appsettings.Development.json
+Properties/launchSettings.json
+*.log
+*.db
+
+# Node.js (if used for frontend)
+node_modules/
+
+# Client-side libraries (e.g., LibMan, npm)
+wwwroot/lib/
+
+# Other
+*~
+*.bak
+*.tmp
+
+# Logs
+log.txt
+
+# Images
+imggemini/
+
